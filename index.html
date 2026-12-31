@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upcoming Football Fixtures</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --border: #334155;
+    }
+    body.light {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #16a34a;
+      --border: #cbd5e1;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      max-width: 780px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    h1 { margin: 0; font-size: 1.6rem; }
+    .meta { color: var(--muted); font-size: 0.88rem; margin: 0.3rem 0 0; }
+    button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    button.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.85rem;
+    }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+    .badge {
+      padding: 0.15rem 0.55rem;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--accent);
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+    .match-title { margin: 0.2rem 0; font-size: 1.15rem; }
+    .empty { color: var(--muted); text-align: center; padding: 2rem 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Upcoming Fixtures</h1>
+      <p id="updated" class="meta">Loading fixtures...</p>
+    </div>
+    <button id="themeBtn" onclick="toggleTheme()">Light Mode</button>
+  </header>
+
+  <nav id="filters" class="filters"></nav>
+  <main id="fixtures"></main>
+
+  <script>
+    let allMatches = [];
+    let activeLeague = "All";
+
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle("light");
+      document.getElementById("themeBtn").textContent = isLight ? "Dark Mode" : "Light Mode";
+    }
+
+    function renderFilters() {
+      const leagues = ["All", ...new Set(allMatches.map(m => m.competition))];
+      const nav = document.getElementById("filters");
+      nav.innerHTML = leagues.map(league => `
+        <button class="${league === activeLeague ? "active" : ""}" onclick="setLeague('${league.replace(/'/g, "\\'")}')">
+          ${league}
+        </button>
+      `).join("");
+    }
+
+    function setLeague(league) {
+      activeLeague = league;
+      renderFilters();
+      renderMatches();
+    }
+
+    function renderMatches() {
+      const container = document.getElementById("fixtures");
+      const list = activeLeague === "All"
+        ? allMatches
+        : allMatches.filter(m => m.competition === activeLeague);
+
+      if (list.length === 0) {
+        container.innerHTML = `<p class="empty">No fixtures found for ${activeLeague}.</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map(m => `
+        <div class="card">
+          <div class="top-row">
+            <span class="meta">${m.competition}</span>
+            <span class="badge">${m.status}</span>
+          </div>
+          <h2 class="match-title">
+            ${m.home_team} vs ${m.away_team} ${m.score ? `(${m.score})` : ""}
+          </h2>
+          <p class="meta">${m.kickoff_eat}${m.venue ? ` • ${m.venue}` : ""}</p>
+        </div>
+      `).join("");
+    }
+
+    fetch("./matches.json")
+      .then(res => {
+        if (!res.ok) throw new Error("Missing matches.json");
+        return res.json();
+      })
+      .then(data => {
+        document.getElementById("updated").textContent = `Last updated: ${data.last_updated_eat}`;
+        allMatches = data.matches || [];
+        renderFilters();
+        renderMatches();
+      })
+      .catch(() => {
+        document.getElementById("updated").textContent = "Could not load matches.json yet.";
+        document.getElementById("fixtures").innerHTML =
+          `<p class="empty">Make sure matches.json is in the same folder.</p>`;
+      });
+  </script>
+</body>
+</html>

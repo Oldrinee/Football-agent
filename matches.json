@@ -1,0 +1,194 @@
+{
+  "last_updated_eat": "2026-12-31 16:31 EAT",
+  "matches": [
+    {
+      "home_team": "Leeds United FC",
+      "away_team": "Everton FC",
+      "competition": "Premier League",
+      "kickoff_eat": "2027-01-01 23:00 EAT",
+      "status": "scheduled",
+      "score": null,
+      "venue": null
+    },
+    {
+      "home_team": "Brighton & Hove Albion FC",
+      "away_team": "Manchester United FC",
+      "competition": "Premier League",
+      "kickoff_eat": "2027-01-02 15:30 EAT",
+      "status": "scheduled",
+      "score": null,
+      "venue": null
+    },
+    {
+      "home_team": "Brentford FC",
+      "away_team": "Crystal Palace FC",
+      "competition": "Premier League",
+      "kickoff_eat": "2027-01-02 18:00 EAT",
+      "status": "scheduled",
+      "score": null,
+      "venue": null
+    },
+    {
+      "home_team": "Arsenal FC",
+      "away_team": "Ipswich Town FC",
+      "competition": "Premier League",
+      "kickoff_eat": "2027-01-02 18:00 EAT",
+      "status": "scheduled",
+      "score": null,
+      "venue": null
+    },
+    {
+      "home_team": "Sunderland AFC",
+      "away_team": "Hull City AFC",
+      "competition": "Premier League",
+      "kickoff_eat": "2027-01-02 18:00 EAT",
+      "status": "scheduled",
+      "score": null,
+      "venue": null
+    },
+    {
+      "home_team": "Liverpool FC",
+      "away_team": "Coventry City FC",
+      "competition": "Premier League",
+      "kickoff_eat": "2027-01-02 18:00 EAT",
+      "status": "scheduled",
+      "score": null,
+      "venue": null
+    },
+    {
+      "home_team": "Nottingham Forest FC",
+      "away_team": "Fulham FC",
+      "competition": "Premier League",
+      "kickoff_eat": "2027-01-02 18:00 EAT",
+      "status": "scheduled",
+      "score": null,
+      "venue": null
+    },
+    {
+      "home_team": "AFC Bournemouth",
+      "away_team": "Aston Villa FC",
+      "competition": "Premier League",
+      "kickoff_eat": "2027-01-02 20:30 EAT",
+      "status": "scheduled",
+      "score": null,
+      "venue": null
+    },
+    {
+      "home_team": "Chelsea FC",
+      "away_team": "Newcastle United FC",
+      "competition": "Premier League",
+      "kickoff_eat": "2027-01-03 17:00 EAT",
+      "status": "scheduled",
+      "score": null,
+      "venue": null
+    },
+    {
+      "home_team": "Manchester City FC",
+      "away_team": "Tottenham Hotspur FC",
+      "competition": "Premier League",
+      "kickoff_eat": "2027-01-03 19:30 EAT",
+      "status": "scheduled",
+      "score": null,
+      "venue": null
+    },
+    {
+      "home_team": "Arsenal FC",
+      "away_team": "Brentford FC",
+      "competition": "Premier League",
+      "kickoff_eat": "2027-01-05 22:30 EAT",
+      "status": "scheduled",
+      "score": null,
+      "venue": null
+    },
+    {
+      "home_team": "Brighton & Hove Albion FC",
+      "away_team": "AFC Bournemouth",
+      "competition": "Premier League",
+      "kickoff_eat": "2027-01-05 22:30 EAT",
+      "status": "scheduled",
+      "score": null,
+      "venue": null
+    },
+    {
+      "home_team": "Nottingham Forest FC",
+      "away_team": "Hull City AFC",
+      "competition": "Premier League",
+      "kickoff_eat": "2027-01-05 22:30 EAT",
+      "status": "scheduled",
+      "score": null,
+      "venue": null
+    },
+    {
+      "home_team": "Everton FC",
+      "away_team": "Aston Villa FC",
+      "competition": "Premier League",
+      "kickoff_eat": "2027-01-05 22:30 EAT",
+      "status": "scheduled",
+      "score": null,
+      "venue": null
+    },
+    {
+      "home_team": "Sunderland AFC",
+      "away_team": "Liverpool FC",
+      "competition": "Premier League",
+      "kickoff_eat": "2027-01-05 23:15 EAT",
+      "status": "scheduled",
+      "score": null,
+      "venue": null
+    },
+    {
+      "home_team": "Fulham FC",
+      "away_team": "Tottenham Hotspur FC",
+      "competition": "Premier League",
+      "kickoff_eat": "2027-01-06 22:30 EAT",
+      "status": "scheduled",
+      "score": null,
+      "venue": null
+    },
+    {
+      "home_team": "Crystal Palace FC",
+      "away_team": "Chelsea FC",
+      "competition": "Premier League",
+      "kickoff_eat": "2027-01-06 22:30 EAT",
+      "status": "scheduled",
+      "score": null,
+      "venue": null
+    },
+    {
+      "home_team": "Ipswich Town FC",
+      "away_team": "Coventry City FC",
+      "competition": "Premier League",
+      "kickoff_eat": "2027-01-06 22:30 EAT",
+      "status": "scheduled",
+      "score": null,
+      "venue": null
+    },
+    {
+      "home_team": "Leeds United FC",
+      "away_team": "Manchester City FC",
+      "competition": "Premier League",
+      "kickoff_eat": "2027-01-06 23:15 EAT",
+      "status": "scheduled",
+      "score": null,
+      "venue": null
+    },
+    {
+      "home_team": "Manchester United FC",
+      "away_team": "Newcastle United FC",
+      "competition": "Premier League",
+      "kickoff_eat": "2027-01-07 23:00 EAT",
+      "status": "scheduled",
+      "score": null,
+      "venue": null
+    },
+    {
+      "home_team": "Borussia Dortmund",
+      "away_team": "1. FSV Mainz 05",
+      "competition": "Bundesliga",
+      "kickoff_eat": "2027-01-08 22:30 EAT",
+      "status": "scheduled",
+      "score": null,
+      "venue": null
+    }
+  ]
+}
