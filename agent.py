@@ -7,6 +7,7 @@ from schema import UpcomingMatch, FixtureList
 COMPETITIONS = ["CL", "PL", "BL1"]
 EAT = timezone(timedelta(hours=3))
 
+
 def map_status(api_status: str) -> str:
     if api_status in ("IN_PLAY", "PAUSED"):
         return "live"
@@ -14,12 +15,18 @@ def map_status(api_status: str) -> str:
         return "finished"
     return "scheduled"
 
+
 def to_eat_string(utc_iso: str) -> str:
     dt_utc = datetime.fromisoformat(utc_iso.replace("Z", "+00:00"))
     return dt_utc.astimezone(EAT).strftime("%Y-%m-%d %H:%M EAT")
 
+
 def respectful_get(url: str, headers: dict, params: dict) -> dict:
-    res = requests.get(url, headers=headers, params=params, timeout=20)
+    clean_headers = {
+        k: v.strip() if isinstance(v, str) else v
+        for k, v in headers.items()
+    }
+    res = requests.get(url, headers=clean_headers, params=params, timeout=20)
     res.raise_for_status()
 
     # Auto-throttle using football-data.org response headers
@@ -32,8 +39,12 @@ def respectful_get(url: str, headers: dict, params: dict) -> dict:
 
     return res.json()
 
+
 def fetch_fixtures() -> list[UpcomingMatch]:
-    api_key = os.environ["FOOTBALL_DATA_API_KEY"]
+    api_key = os.environ.get("FOOTBALL_DATA_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("FOOTBALL_DATA_API_KEY is missing or empty.")
+
     headers = {"X-Auth-Token": api_key}
 
     today = datetime.now(EAT).date()
@@ -72,6 +83,7 @@ def fetch_fixtures() -> list[UpcomingMatch]:
     matches.sort(key=lambda x: x.kickoff_eat)
     return matches
 
+
 def main():
     output_file = "matches.json"
     matches = fetch_fixtures()
@@ -87,6 +99,7 @@ def main():
         f.write(fixture_list.model_dump_json(indent=2))
 
     print(f"Saved {len(matches)} matches to {output_file}.")
+
 
 if __name__ == "__main__":
     main()
